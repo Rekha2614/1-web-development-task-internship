@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modern Responsive Landing Page</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#0f172a;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      position:fixed;
+      width:100%;
+      top:0;
+      left:0;
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      transition:0.4s;
+      z-index:1000;
+    }
+
+    nav.scrolled{
+      background:rgba(15,23,42,0.95);
+      backdrop-filter:blur(10px);
+      box-shadow:0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    .logo{
+      font-size:32px;
+      font-weight:700;
+      color:#38bdf8;
+      cursor:pointer;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:white;
+      font-size:18px;
+      position:relative;
+      transition:0.3s;
+    }
+
+    .nav-links a::after{
+      content:'';
+      position:absolute;
+      width:0%;
+      height:3px;
+      left:0;
+      bottom:-6px;
+      background:#38bdf8;
+      transition:0.4s;
+    }
+
+    .nav-links a:hover::after{
+      width:100%;
+    }
+
+    .nav-links a:hover{
+      color:#38bdf8;
+    }
+
+    /* HERO SECTION */
+
+    .hero{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:0 10%;
+      background:linear-gradient(to right,#0f172a,#1e293b);
+      position:relative;
+    }
+
+    .hero-content{
+      animation:fadeIn 2s ease;
+    }
+
+    .hero h1{
+      font-size:70px;
+      margin-bottom:20px;
+      line-height:1.2;
+    }
+
+    .hero span{
+      color:#38bdf8;
+    }
+
+    .hero p{
+      font-size:20px;
+      margin-bottom:30px;
+      color:#cbd5e1;
+    }
+
+    .btn{
+      padding:15px 35px;
+      border:none;
+      background:#38bdf8;
+      color:white;
+      font-size:18px;
+      border-radius:40px;
+      cursor:pointer;
+      transition:0.4s;
+      text-decoration:none;
+      display:inline-block;
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+      box-shadow:0 10px 20px rgba(56,189,248,0.4);
+    }
+
+    /* FLOATING CIRCLES */
+
+    .circle{
+      position:absolute;
+      border-radius:50%;
+      background:rgba(56,189,248,0.15);
+      animation:float 6s infinite ease-in-out;
+    }
+
+    .circle1{
+      width:250px;
+      height:250px;
+      top:10%;
+      left:5%;
+    }
+
+    .circle2{
+      width:180px;
+      height:180px;
+      bottom:10%;
+      right:8%;
+      animation-delay:2s;
+    }
+
+    /* SECTIONS */
+
+    section{
+      padding:100px 10%;
+    }
+
+    .title{
+      text-align:center;
+      font-size:45px;
+      margin-bottom:60px;
+      color:#38bdf8;
+    }
+
+    /* CARDS */
+
+    .card-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:#1e293b;
+      padding:40px 30px;
+      border-radius:20px;
+      transition:0.4s;
+      text-align:center;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 10px 25px rgba(56,189,248,0.3);
+    }
+
+    .card h3{
+      margin:20px 0;
+      color:#38bdf8;
+    }
+
+    .card p{
+      color:#cbd5e1;
+    }
+
+    /* CONTACT */
+
+    .contact{
+      text-align:center;
+    }
+
+    .contact input,
+    .contact textarea{
+      width:100%;
+      max-width:700px;
+      padding:15px;
+      margin:10px 0;
+      border:none;
+      border-radius:10px;
+      outline:none;
+      background:#1e293b;
+      color:white;
+    }
+
+    .contact button{
+      margin-top:20px;
+    }
+
+    /* FOOTER */
+
+    footer{
+      text-align:center;
+      padding:30px;
+      background:#020617;
+      color:#94a3b8;
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes float{
+      0%,100%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-30px);
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px){
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      .hero h1{
+        font-size:42px;
+      }
+
+      .hero p{
+        font-size:16px;
+      }
+
+      .title{
+        font-size:35px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav id="navbar">
+
+    <div class="logo">SkillCraft</div>
+
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero" id="home">
+
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+
+    <div class="hero-content">
+
+      <h1>Create Modern <span>Responsive</span> Websites</h1>
+
+      <p>
+        Interactive landing page with animations, hover effects,
+        scrolling navbar and fully responsive design.
+      </p>
+
+      <a href="#services" class="btn">Explore More</a>
+
+    </div>
+
+  </section>
+
+  <!-- SERVICES -->
+
+  <section id="services">
+
+    <h1 class="title">Our Services</h1>
+
+    <div class="card-container">
+
+      <div class="card">
+        <h3>Web Design</h3>
+        <p>Modern and creative website UI designs.</p>
+      </div>
+
+      <div class="card">
+        <h3>Frontend</h3>
+        <p>Responsive websites using HTML CSS JavaScript.</p>
+      </div>
+
+      <div class="card">
+        <h3>Animations</h3>
+        <p>Beautiful animations and hover effects.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FEATURES -->
+
+  <section id="features">
+
+    <h1 class="title">Awesome Features</h1>
+
+    <div class="card-container">
+
+      <div class="card">
+        <h3>Responsive</h3>
+        <p>Works perfectly on mobile and desktop.</p>
+      </div>
+
+      <div class="card">
+        <h3>Interactive</h3>
+        <p>Dynamic navbar and smooth animations.</p>
+      </div>
+
+      <div class="card">
+        <h3>Modern UI</h3>
+        <p>Professional glassmorphism inspired design.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section class="contact" id="contact">
+
+    <h1 class="title">Contact Us</h1>
+
+    <input type="text" placeholder="Enter your name">
+
+    <input type="email" placeholder="Enter your email">
+
+    <textarea rows="6" placeholder="Your message"></textarea>
+
+    <br>
+
+    <button class="btn">Send Message</button>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    © 2026 SkillCraft Technology | Responsive Landing Page
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // Navbar Scroll Effect
+
+    window.addEventListener("scroll",function(){
+
+      const navbar=document.getElementById("navbar");
+
+      if(window.scrollY>50){
+        navbar.classList.add("scrolled");
+      }
+      else{
+        navbar.classList.remove("scrolled");
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
